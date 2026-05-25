@@ -1,0 +1,49 @@
+llm:
+  provider: "deepseek"
+  api_key: "${DEEPSEEK_API_KEY}"
+  base_url: "https://api.deepseek.com/anthropic/v1"
+  model: "deepseek-chat"
+  max_tokens: 4096
+  temperature: 0.8
+
+agents:
+  planner:
+    role: "内容策略规划师"
+    temperature: 0.7
+  executor:
+    role: "内容生成执行者"
+    temperature: 0.9
+  reviewer:
+    role: "内容质量审核员"
+    temperature: 0.3
+
+geo:
+  platforms:
+    - name: "小红书"
+      style: "种草笔记风"
+      max_length: 1000
+      hashtag_count: 5
+      keywords_required: true
+    - name: "公众号"
+      style: "深度图文风"
+      max_length: 3000
+      hashtag_count: 0
+      keywords_required: false
+    - name: "知乎"
+      style: "专业问答风"
+      max_length: 2000
+      hashtag_count: 3
+      keywords_required: true
+    - name: "抖音"
+      style: "短视频脚本风"
+      max_length: 500
+      hashtag_count: 5
+      keywords_required: true
+
+scheduler:
+  interval_minutes: 60
+  topics_per_cycle: 3
+
+feedback:
+  metrics_retention_days: 30
+  evolution_threshold: 0.6
